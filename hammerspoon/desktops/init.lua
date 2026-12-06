@@ -95,14 +95,17 @@ end
 local function currentDesktopWindows()
   local onSpace = {}
   for _, id in ipairs(hs.spaces.windowsForSpace(hs.spaces.focusedSpace()) or {}) do onSpace[id] = true end
-  -- Tabs (Terminal, Finder...) show up as separate windows sharing one frame;
+  -- Native tabs (Terminal, Finder...) show up as separate windows sharing one frame;
   -- keep only the frontmost of each group so a tabbed window counts once.
+  -- Chrome draws its own tabs inside one window, so Chrome windows with the same
+  -- frame (e.g. two maximized profiles) are separate windows and all count.
   local ordered, out, seen = hs.window.orderedWindows(), {}, {}
   for _, w in ipairs(ordered) do -- front to back
     local b = bundleOf(w)
     if onSpace[w:id()] and w:isStandard() and b and not IGNORE[b] then
       local f = w:frame()
       local key = string.format("%s|%d|%d|%d|%d", b, f.x, f.y, f.w, f.h)
+      if b == chrome.bundleID then key = key .. "|" .. w:id() end
       if not seen[key] then
         seen[key] = true
         table.insert(out, 1, w) -- result is back to front
