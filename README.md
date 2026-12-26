@@ -37,7 +37,7 @@ Limits: state is saved per app, not per window. An app that's also open on anoth
 ## Setup
 
 1. `brew install --cask hammerspoon`
-2. `./install.sh`: links `hammerspoon/desktops` into `~/.hammerspoon` and adds the loader to `~/.hammerspoon/init.lua`.
+2. `./install.sh`: links `hammerspoon/desktops` from this copy into `~/.hammerspoon`, adds the loader to `~/.hammerspoon/init.lua` (once), then reloads Hammerspoon and checks that Desktops loaded. The repo can live anywhere: run `./install.sh` again from each new copy, since Hammerspoon follows the link to whichever copy last ran it. Your saved desktops stay in `~/.desktops`, outside the repo.
 3. Open Hammerspoon. Grant it Accessibility (System Settings → Privacy & Security → Accessibility) and turn on "Launch Hammerspoon at login".
 
 Code changes take effect after Hammerspoon → Reload Config, or the menu's **Reload**.
