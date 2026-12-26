@@ -540,6 +540,13 @@ function M.update(name)
   if not store.save(cfg) then hs.dialog.blockAlert("Can't update", "Couldn't write " .. store.configPath(name)) return end
   store.saveState(name, state)
   reportSaved("Updated", name, #wins, warnings)
+  return true
+end
+
+-- Re-save the desktop from the windows on it now, then close it. Closes only
+-- if the update succeeded, so nothing is lost.
+function M.updateAndClose(name)
+  if M.update(name) then M.close(name) end
 end
 
 function M.open(name)
@@ -892,6 +899,7 @@ local function buildMenu()
       -- The saved desktop you're on: hover for actions instead of reopening it.
       table.insert(items, { title = titles[name], checked = true, menu = {
         { title = "Update Desktop Items", fn = function() M.update(name) end },
+        { title = "Update and Close", fn = function() M.updateAndClose(name) end },
         { title = "Close", fn = function() M.close(name) end },
       } })
     else
