@@ -37,7 +37,7 @@ Limits: state is saved per app, not per window. An app that's also open on anoth
 ## Setup
 
 1. `brew install --cask hammerspoon`
-2. `./install.sh`: links `hammerspoon/desktops` from this copy into `~/.hammerspoon`, adds the loader to `~/.hammerspoon/init.lua` (once), then reloads Hammerspoon and checks that Desktops loaded. The repo can live anywhere: run `./install.sh` again from each new copy, since Hammerspoon follows the link to whichever copy last ran it. Your saved desktops stay in `~/.desktops`, outside the repo.
+2. `./install.sh`: links `hammerspoon/desktops` from this copy into `~/.hammerspoon`, adds the loader to `~/.hammerspoon/init.lua` (once), then reloads Hammerspoon and checks that Desktops loaded. The repo can live anywhere: run `./install.sh` again from each new copy, or after moving or renaming its folder, since Hammerspoon follows the link to whichever copy last ran it. Your saved desktops stay in `~/.desktops`, outside the repo.
 3. Open Hammerspoon. Grant it Accessibility (System Settings → Privacy & Security → Accessibility) and turn on "Launch Hammerspoon at login".
 
 Code changes take effect after Hammerspoon → Reload Config, or the menu's **Reload**.
@@ -55,6 +55,7 @@ Paths below assume the default folder; it can be moved in Preferences → Deskto
 | `hammerspoon/desktops/init.lua` | Menu, save, open, close |
 | `hammerspoon/desktops/store.lua` | Config, state and settings files |
 | `hammerspoon/desktops/chrome.lua` | Chrome profiles (`Local State`), profile detection, launch arguments |
+| `hammerspoon/desktops/switch.lua` | Switches to another desktop through Mission Control. Replaces `hs.spaces.gotoSpace`, which can't find the buttons on macOS 27 |
 | `hammerspoon/desktops/prefs.lua` | Preferences window (sidebar pages, shortcut recorder) |
 
 ### Config format

@@ -11,6 +11,7 @@ end
 local store = require("desktops.store")
 local chrome = require("desktops.chrome")
 local prefs = require("desktops.prefs")
+local switch = require("desktops.switch")
 
 local M = {}
 
@@ -425,8 +426,9 @@ local function gotoWindowDesktop(id)
   local spaces = hs.spaces.windowSpaces(id) or {}
   local target = spaces[1]
   if not target or target == hs.spaces.focusedSpace() then return true end
-  hs.spaces.gotoSpace(target)
-  -- The switch animates; wait until the window is reachable (up to 3s).
+  local ok, why = switch.go(target, sleep)
+  if not ok then log.w("couldn't switch desktop: " .. why) return false end
+  -- Wait until the window is reachable (up to 3s).
   for _ = 1, 12 do
     sleep(0.25)
     if hs.spaces.focusedSpace() == target and hs.window.get(id) then return true end
@@ -983,5 +985,6 @@ M.store, M.chrome = store, chrome
 M._currentDesktopWindows, M._appHasWindows, M._alive = currentDesktopWindows, appHasWindows, alive
 M._windowServerWindows, M._idsOnDesktops = windowServerWindows, idsOnDesktops
 M._buildMenu = buildMenu
+M._goto = function(sp, cb) run(function() cb(switch.go(sp, sleep)) end, "switch desktop") end
 M._closeWithTabs = function(w, cb) run(function() cb(closeWithTabs(w)) end) end
 return M
